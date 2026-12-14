@@ -1,0 +1,21 @@
+{
+  "AppName": "Lock Screen Picker",
+  "EntryScript": "src\\Lock-Screen-Picker.ps1",
+  "Icon": "assets\\Lock-Screen-Picker.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for choosing or rotating the Windows lock screen picture from your own wallpaper folders",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Lock-Screen-Picker.ps1": "src\\Lock-Screen-Picker.ps1",
+      "New-LockScreenPickerShortcut.ps1": "src\\New-LockScreenPickerShortcut.ps1",
+      "Lock Screen Picker.cmd": "release\\Lock Screen Picker.cmd",
+      "assets\\Lock-Screen-Picker.ico": "assets\\Lock-Screen-Picker.ico",
+      "assets\\Lock-Screen-Picker.png": "assets\\Lock-Screen-Picker.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-LockScreenPickerShortcut.ps1"
+  }
+}
