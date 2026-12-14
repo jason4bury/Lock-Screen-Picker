@@ -1389,7 +1389,10 @@ function Show-Pictures {
     $script:TabsLoading = $false
     $show = switch ($script:Tab) { 'Out' { $out } 'Recent' { $recent } default { $base } }
     $script:Loading = $true
-    $ui.LstPics.ItemsSource = @($show)
+    # A typed list, so the window sees the pictures themselves (not PowerShell wrappers) and redraws each thumbnail when it's ready.
+    $items = New-Object 'System.Collections.Generic.List[LockScreenPicker.Pic]'
+    foreach ($p in $show) { $items.Add($p) }
+    $ui.LstPics.ItemsSource = $items
     if ($Select -and @($show) -contains $Select) { $ui.LstPics.SelectedItem = $Select; $ui.LstPics.ScrollIntoView($Select) }
     $script:Loading = $false
     Start-Thumbs @($show)
