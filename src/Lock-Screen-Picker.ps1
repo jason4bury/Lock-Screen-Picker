@@ -1115,7 +1115,7 @@ function Show-Settings {
 # ---------------------------------------------------------------------------
 $mainXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="1500" Height="960" MinWidth="1060" MinHeight="640" WindowStartupLocation="CenterScreen"
+        Width="1720" Height="1100" MinWidth="1060" MinHeight="640" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="14" Background="{Page}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
@@ -1559,8 +1559,8 @@ try {
     $script:Window = $window
     $window.Title = "$script:AppName v$script:AppVersion"
     $area = [Windows.SystemParameters]::WorkArea
-    $window.Width  = [Math]::Min($area.Width, 1500)
-    $window.Height = [Math]::Min($area.Height, 960)
+    $window.Width  = [Math]::Min($area.Width, 1720)
+    $window.Height = [Math]::Min($area.Height, 1100)
     $saved = @("$($script:Settings.Window)" -split ',' | Where-Object { $_ -ne '' })
     if ($saved.Count -ge 4) {
         $l = [double]$saved[0]; $tp = [double]$saved[1]; $wd = [double]$saved[2]; $ht = [double]$saved[3]
