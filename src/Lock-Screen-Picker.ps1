@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Lock Screen Picker v<version>".
 $script:AppName     = 'Lock Screen Picker'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for choosing or rotating the Windows lock screen picture from your own wallpaper folders'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Lock-Screen-Picker'
@@ -615,13 +615,13 @@ WHAT IT DOES
 Lock Screen Picker puts your own wallpapers on the Windows lock screen: pick one, or have it change by itself each time you sign in, every hour or every day.
 
 YOUR WALLPAPER FOLDERS
-Add folder chooses a folder of pictures; the folders inside it are looked through too. JPG, PNG and BMP pictures are used. Remove folder takes a folder off the list; its pictures stay where they are. Look again (F5) finds pictures added since.
+Add folder chooses a folder of pictures; the folders inside it are looked through too. JPG, PNG and BMP pictures are used. Remove folder takes a folder off the list; its pictures stay where they are. Look again (F5) finds pictures added since. Before there are any folders, the Add a folder... button in the middle does the same as Add folder.
 
 PICKING ONE
-Pick a picture and press Use this one now (or double-click it, or press Enter). Press Windows+L to see it. Next picture now puts the next one on straight away.
+Pick a picture and press Use this one now (or double-click it, or press Enter). Press Windows+L to see it. Next picture now puts the next one on straight away. Show in folder shows the picked picture in File Explorer.
 
 CHANGE IT BY ITSELF
-Choose Each time I sign in, Every hour or Every day at a time. Sign-in uses a link in your Startup folder; every hour and every day use a task in Task Scheduler, made just for you. Both run Lock Screen Picker with no window, so nothing pops up. If the PC was off at the time, the task catches up when it starts. Off takes the link and the task away again.
+Choose Each time I sign in, Every hour or Every day at a time. Sign-in uses a link in your Startup folder; every hour and every day use a task in Task Scheduler, made just for you. Both run Lock Screen Picker with no window, so nothing pops up. If the PC was off at the time, the task catches up when it starts. Off: only when I choose takes the link and the task away again, so the picture only changes when you pick one.
 Which one next: Any, at random (not one of the last ten used) or In name order.
 
 LEAVING PICTURES OUT
@@ -633,6 +633,9 @@ Save the one on now saves a copy of the picture on the lock screen now.
 
 GOOD TO KNOW
 Using a picture from here switches the lock screen from Windows Spotlight or a slideshow to Picture. To go back, open Windows Settings > Personalisation > Lock screen. A picture the size of your screen (or bigger, and the same shape) looks best. If your PC is run by work or school, a policy may choose the lock screen picture, and then Windows ignores changes from here.
+
+LOOK
+Settings has the app's own look: Light, Dark or The same as Windows (it follows Windows' own light or dark setting). The new look is used the next time the app starts.
 
 WHERE THINGS ARE KEPT
 Everything is kept on this PC in %APPDATA%\Lock Screen Picker: pictures.json (the folders, the pictures left out, how it changes and the ones used lately) and settings.json. About shows the full path. Your pictures are never moved or changed.

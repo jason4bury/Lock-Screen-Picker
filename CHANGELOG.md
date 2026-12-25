@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add a folder..., Show in folder, Off: only when I choose and The same as Windows (in a new Look part).
+
 ## [1.00] - 2026-12-14
 First release.
 
