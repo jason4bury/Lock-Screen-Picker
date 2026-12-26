@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Lock Screen Picker v<version>".
 $script:AppName     = 'Lock Screen Picker'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for choosing or rotating the Windows lock screen picture from your own wallpaper folders'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Lock-Screen-Picker'
@@ -140,7 +140,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
         default { return $false }
     }
@@ -1039,7 +1039,7 @@ function Get-PictureSize([string]$Path) {
         $fs = [IO.File]::OpenRead($Path)
         $d = [Windows.Media.Imaging.BitmapDecoder]::Create($fs, [Windows.Media.Imaging.BitmapCreateOptions]::DelayCreation, [Windows.Media.Imaging.BitmapCacheOption]::None)
         return @{ W = $d.Frames[0].PixelWidth; H = $d.Frames[0].PixelHeight; Jpeg = ($d -is [Windows.Media.Imaging.JpegBitmapDecoder]) }
-    } catch { return $null } finally { if ($fs) { $fs.Dispose() } }
+    } catch { <# Spotlight keeps other files too: not a picture #> return $null } finally { if ($fs) { $fs.Dispose() } }
 }
 function Save-SpotlightPictures([string]$To) {
     <# Copies the Spotlight pictures at least 1920 wide and wider than tall, as .jpg, skipping ones already copied. Returns how many. #>
